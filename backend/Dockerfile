@@ -29,7 +29,7 @@ COPY scripts ./scripts
 COPY migrate.sh .
 
 # Run as a normal user, not root. /data holds failed_enqueue.jsonl (shared by the API and the worker).
-RUN useradd --create-home appuser && mkdir /data && chown appuser /data
+RUN useradd --create-home appuser && mkdir /data && chown appuser /data && chown -R appuser /app
 USER appuser
 
 EXPOSE 8000

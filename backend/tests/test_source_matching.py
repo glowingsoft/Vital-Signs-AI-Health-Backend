@@ -1,6 +1,7 @@
 # The source of each motor answer (app/medical_sources/library.check_source and rule_source_id):
-#   source_id is saved only when the pick is an ALLOWED source: status in MEDICAL_SOURCE_STATUSES (default
-#   "active"), the patient's country, and this motor. Anything else -> source_status "pending_medical_review".
+#   source_id is saved only when the pick is an ALLOWED source: status in MEDICAL_SOURCE_STATUSES (default:
+#   "active" only), the patient's country, and this motor.
+#   Anything else -> source_status "pending_medical_review".
 # The seed file is used as the library (no database), with its statuses changed per test.
 
 import pytest

@@ -142,9 +142,19 @@ async def list_sources(
             country=country, status=status, motor=motor, topic=topic, search=search,
             sort=sort, order=order, limit=limit, offset=offset,
         )
-    result = {"count": total, "sources": [present(row) for row in rows]}
-    if limit:
-        result.update(page=page or 1, limit=limit, total_pages=max(1, -(-total // limit)))
+    current_page = page or 1
+    effective_limit = limit or 10
+    pages = max(1, -(-total // effective_limit))  # ceiling division
+    result = {
+        "count": total,
+        "sources": [present(row) for row in rows],
+        "page": current_page,
+        "pageno": current_page,       # Node / frontend convention
+        "limit": effective_limit,
+        "total_pages": pages,
+        "totalPages": pages,          # camelCase for the frontend
+        "totalRecords": total,        # Node convention
+    }
     return result
 
 

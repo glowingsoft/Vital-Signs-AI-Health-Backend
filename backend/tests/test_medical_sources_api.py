@@ -171,11 +171,13 @@ def test_list_and_filters(client, db):
 def test_list_is_newest_first(client, db):
     # Bug: a new source came last (ORDER BY country, id). Now the newest is on top.
     assert client.post(URL, json=NEW_SOURCE, headers=ADMIN).status_code == 201
-    ids = [source["id"] for source in client.get(URL, headers=ADMIN).json()["sources"]]
+    # Use a large limit to get all records in one page for ordering assertions.
+    all_desc = client.get(URL, params={"limit": 100}, headers=ADMIN).json()["sources"]
+    ids = [s["id"] for s in all_desc]
     assert ids[0] == "US-AHA-HF-2022"
-    oldest = client.get(URL, params={"order": "asc"}, headers=ADMIN).json()["sources"]
-    assert oldest[0]["id"] == ids[-1]
-    by_title = [s["title"] for s in client.get(URL, params={"sort": "title", "order": "asc"}, headers=ADMIN).json()["sources"]]
+    all_asc = client.get(URL, params={"order": "asc", "limit": 100}, headers=ADMIN).json()["sources"]
+    assert all_asc[0]["id"] == ids[-1]
+    by_title = [s["title"] for s in client.get(URL, params={"sort": "title", "order": "asc", "limit": 100}, headers=ADMIN).json()["sources"]]
     assert by_title == sorted(by_title)
     assert client.get(URL, params={"sort": "drop table"}, headers=ADMIN).status_code == 422
 
@@ -187,9 +189,10 @@ def test_list_search(client, db):
     assert all("stroke" in str(source).lower() for source in stroke["sources"])
     assert "US-CDC-STROKE" in {source["id"] for source in stroke["sources"]}
     assert client.get(URL, params={"search": "STROKE"}, headers=ADMIN).json()["count"] == stroke["count"]
-    assert client.get(URL, params={"search": "no-such-source-xyz"}, headers=ADMIN).json() == {
-        "count": 0, "sources": [], "page": None, "limit": None, "total_pages": None,
-    }
+    empty = client.get(URL, params={"search": "no-such-source-xyz"}, headers=ADMIN).json()
+    assert empty["count"] == 0 and empty["sources"] == []
+    # Pagination is always present (defaults: page 1, limit 10).
+    assert empty["page"] == 1 and empty["pageno"] == 1 and empty["totalRecords"] == 0
     # Search works together with the filters.
     us_only = client.get(URL, params={"search": "stroke", "country": "MX"}, headers=ADMIN).json()
     assert all(source["country"] == "MX" for source in us_only["sources"])
@@ -199,7 +202,12 @@ def test_list_pages(client, db):
     first = client.get(URL, params={"page": 1, "limit": 5}, headers=ADMIN).json()
     second = client.get(URL, params={"page": 2, "limit": 5}, headers=ADMIN).json()
     assert (first["count"], first["limit"], first["total_pages"], len(first["sources"])) == (18, 5, 4, 5)
+    # Both naming conventions returned.
+    assert first["pageno"] == 1 and first["totalPages"] == 4 and first["totalRecords"] == 18
     assert not {s["id"] for s in first["sources"]} & {s["id"] for s in second["sources"]}
+    # pageno= query param also works (Node / frontend convention).
+    via_pageno = client.get(URL, params={"pageno": 1, "limit": 5}, headers=ADMIN).json()
+    assert [s["id"] for s in via_pageno["sources"]] == [s["id"] for s in first["sources"]]
 
 
 def test_detail_shows_names_not_ids(client, db):

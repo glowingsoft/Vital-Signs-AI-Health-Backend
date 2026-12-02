@@ -178,9 +178,14 @@ SortOrder = Literal["asc", "desc"]
 class SourceList(BaseModel):
     count: int = Field(description="How many sources match the filters (all pages)")
     sources: List[SourceOut]
-    page: Optional[int] = None  # only with ?limit=
-    limit: Optional[int] = None
-    total_pages: Optional[int] = None
+    # Pagination — always present (default page 1, limit 10).
+    # Both naming conventions returned so old and new frontends both work.
+    page: int = 1                # REST convention
+    pageno: int = 1              # Node / frontend convention
+    limit: int = 10
+    total_pages: int = 1         # snake_case alias
+    totalPages: int = 1          # camelCase (Node / frontend convention)
+    totalRecords: int = 0        # Node convention (= count for current filters)
 
 
 class TopicsOut(BaseModel):

@@ -38,7 +38,7 @@ def test_sources_are_filtered_by_country_and_motor():
 
 
 def test_only_allowed_statuses_are_given_to_the_ai(monkeypatch):
-    monkeypatch.setattr(config, "MEDICAL_SOURCE_STATUSES", ("active",))  # production default; the draft is not active
+    monkeypatch.setattr(config, "MEDICAL_SOURCE_STATUSES", ("active",))  # restrict to active only; draft is excluded
     assert medical_sources.sources_for("triage", "US") == []
     assert 'Trusted source list: empty. Set "source_id" to "none".' in medical_sources.prompt_block("triage", "US")
     assert medical_sources.check_source("US-AHA-CHESTPAIN-2021", "triage", "US")["source_status"] == "pending_medical_review"

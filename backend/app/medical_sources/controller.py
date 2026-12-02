@@ -2,8 +2,16 @@
 # Every endpoint needs an Admin access token from the NestJS backend (401 without a valid token, 403 otherwise).
 # Thin, like a Django view: it reads the request and calls service.py, which holds the rules.
 #
-#   GET    /ai/admin/medical-sources                    list, newest first (filters: country, status, motor, topic;
-#                                                        search; sort/order; optional page/limit)
+#   GET    /ai/admin/medical-sources                    list, newest first — all statuses by default.
+#     Filters (all optional, combinable):
+#       ?country=US|MX            only this country
+#       ?status=draft|proposed_addition|active|inactive|broken   only this status
+#       ?motor=triage|visual|vitals   only sources for this motor
+#       ?topic=<key>              only sources that include this topic key
+#       ?search=<text>            free-text in id, title, organisation, authors, doi, link, notes, topics
+#       ?sort=created_at|updated_at|id|title|organisation|country|status|year  (default: created_at)
+#       ?order=desc|asc           (default: desc — newest first)
+#       ?pageno=N&limit=N         page N of N results (also accepts ?page= for REST clients)
 #   GET    /ai/admin/medical-sources/topics             the allowed topic keys
 #   GET    /ai/admin/medical-sources/{id}               one source
 #   POST   /ai/admin/medical-sources                    add a source (saved as "draft": the AI cannot cite it yet)
@@ -46,13 +54,16 @@ async def list_sources(
     ),
     sort: SortField = Query("created_at", description="Newest first by default"),
     order: SortOrder = "desc",
+    # Accept both "pageno" (Node/frontend convention) and "page" (REST convention).
+    pageno: Optional[int] = Query(None, ge=1, alias="pageno"),
     page: Optional[int] = Query(None, ge=1),
     limit: Optional[int] = Query(None, ge=1, le=200, description="Page size; leave out to get every source"),
     user: AuthUser = Depends(admin_only),
 ) -> dict:
+    resolved_page = pageno or page  # pageno takes priority
     return await service.list_sources(
         country=country, status=status, motor=motor, topic=topic, search=search,
-        sort=sort, order=order, page=page, limit=limit,
+        sort=sort, order=order, page=resolved_page, limit=limit,
     )
 
 

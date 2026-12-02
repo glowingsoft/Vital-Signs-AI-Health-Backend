@@ -86,9 +86,12 @@ AWS_REGION = os.environ.get("AWS_REGION") or "us-west-2"
 
 # ---------- Trusted medical source library ----------
 
-# Only approved sources are available to the AI by default.
+# Statuses the motors may cite. Default: active + proposed_addition + inactive (everything except draft and broken).
+# Override with MEDICAL_SOURCE_STATUSES=active,proposed_addition in .env to restrict.
+_DEFAULT_STATUSES = "active,proposed_addition,inactive"
 MEDICAL_SOURCE_STATUSES = tuple(
-    status.strip() for status in (os.environ.get("MEDICAL_SOURCE_STATUSES") or "active").split(",") if status.strip()
+    status.strip() for status in (os.environ.get("MEDICAL_SOURCE_STATUSES") or _DEFAULT_STATUSES).split(",")
+    if status.strip()
 )
 
 # How long the motors keep the medical source library in memory.
