@@ -1,0 +1,147 @@
+{
+  "run_utc": "2026-12-03 05:43:39.562153+00:00",
+  "routing_version": "2026-10-19",
+  "region": "us-west-2",
+  "profile": {
+    "conversations": 8,
+    "turns_per_conversation": 6,
+    "images": 8,
+    "vitals_explanations": 60,
+    "escalation_rate": 0.2,
+    "elevated_escalation_rate": 0.5,
+    "retry_allowance": 0.2
+  },
+  "models": {
+    "triage": {
+      "haiku": {
+        "calls": 10,
+        "failed": 10,
+        "first_error": "haiku failed: An error occurred (AccessDeniedException) when calling the Converse operation: anthropic.claude-haiku-5-5 is not available for this account. You can explore other available models on Amazon Bedrock. For additional access options, contact AWS Sales at https://aws.amazon.com/contact-us/s"
+      },
+      "sonnet": {
+        "calls": 10,
+        "failed": 10,
+        "first_error": "sonnet failed: An error occurred (AccessDeniedException) when calling the Converse operation: anthropic.claude-sonnet-5-5 is not available for this account. You can explore other available models on Amazon Bedrock. For additional access options, contact AWS Sales at https://aws.amazon.com/contact-us"
+      },
+      "llama": {
+        "calls": 10,
+        "failed": 10,
+        "first_error": "llama failed: An error occurred (ResourceNotFoundException) when calling the Converse operation: Access denied. This Model is marked by provider as Legacy and you have not been actively using the model in the last 30 days. Please upgrade to an active model on Amazon Bedrock"
+      },
+      "nova_pro": {
+        "calls": 10,
+        "failed": 0,
+        "p50_ms": 933,
+        "p95_ms": 1399,
+        "avg_input_tokens": 291,
+        "avg_output_tokens": 66.5,
+        "avg_cost_usd": 0.00044560000000000004,
+        "valid_json_pct": 100.0,
+        "over_motor_timeout": 0,
+        "risk_match_pct": 90.0,
+        "critical_caught_pct": 100.0
+      }
+    },
+    "visual": {
+      "haiku": {
+        "calls": 3,
+        "failed": 3,
+        "first_error": "haiku failed: An error occurred (AccessDeniedException) when calling the Converse operation: anthropic.claude-haiku-5-5 is not available for this account. You can explore other available models on Amazon Bedrock. For additional access options, contact AWS Sales at https://aws.amazon.com/contact-us/s"
+      },
+      "sonnet": {
+        "calls": 3,
+        "failed": 3,
+        "first_error": "sonnet failed: An error occurred (AccessDeniedException) when calling the Converse operation: anthropic.claude-sonnet-5-5 is not available for this account. You can explore other available models on Amazon Bedrock. For additional access options, contact AWS Sales at https://aws.amazon.com/contact-us"
+      },
+      "nova_pro": {
+        "calls": 3,
+        "failed": 0,
+        "p50_ms": 1350,
+        "p95_ms": 1757,
+        "avg_input_tokens": 1608,
+        "avg_output_tokens": 62.333333333333336,
+        "avg_cost_usd": 0.0014858666666666667,
+        "valid_json_pct": 100.0,
+        "over_motor_timeout": 0
+      }
+    },
+    "vitals": {
+      "haiku": {
+        "calls": 5,
+        "failed": 5,
+        "first_error": "haiku failed: An error occurred (AccessDeniedException) when calling the Converse operation: anthropic.claude-haiku-5-5 is not available for this account. You can explore other available models on Amazon Bedrock. For additional access options, contact AWS Sales at https://aws.amazon.com/contact-us/s"
+      },
+      "nova_lite": {
+        "calls": 5,
+        "failed": 0,
+        "p50_ms": 924,
+        "p95_ms": 979,
+        "avg_input_tokens": 279.6,
+        "avg_output_tokens": 49.6,
+        "avg_cost_usd": 2.868e-05,
+        "valid_json_pct": 100.0,
+        "over_motor_timeout": 0
+      }
+    }
+  },
+  "monthly_cost": {
+    "Normal routing (20% escalation)": {
+      "triage": 0.15655200000000002,
+      "visual": 0.017991600000000003,
+      "vitals": 0.009899999999999999,
+      "retries": 0.03688872000000001,
+      "total": 0.22133232000000003,
+      "all_measured": false
+    },
+    "Elevated escalation (50%)": {
+      "triage": 0.3444144,
+      "visual": 0.03958152,
+      "vitals": 0.009899999999999999,
+      "retries": 0.078779184,
+      "total": 0.472675104,
+      "all_measured": false
+    },
+    "Haiku outage (fallbacks nova_pro / nova_pro / nova_lite answer)": {
+      "triage": 0.1587712,
+      "visual": 0.026271680000000002,
+      "vitals": 0.0017100000000000001,
+      "retries": 0.037350575999999996,
+      "total": 0.22410345599999998,
+      "all_measured": false
+    }
+  },
+  "api": {},
+  "photo_check_ms": [],
+  "checks": [
+    {
+      "status": "WARN",
+      "check": "USD 0.50 target: Normal routing (20% escalation)",
+      "detail": "USD 0.2213 per active user per month"
+    },
+    {
+      "status": "WARN",
+      "check": "USD 0.50 target: Elevated escalation (50%)",
+      "detail": "USD 0.4727 per active user per month"
+    },
+    {
+      "status": "WARN",
+      "check": "USD 0.50 target: Haiku outage (fallbacks nova_pro / nova_pro / nova_lite answer)",
+      "detail": "USD 0.2241 per active user per month"
+    },
+    {
+      "status": "SKIP",
+      "check": "Triage answer under 3 s",
+      "detail": "neither the API nor the models were tested"
+    },
+    {
+      "status": "PASS",
+      "check": "Vitals alert decision under 1 s (threshold rules)",
+      "detail": "0.0017 ms per reading"
+    },
+    {
+      "status": "TODO",
+      "check": "Photo quality check under 1 s (on the phone)",
+      "detail": "runs on the device: time it in the app and re-run with --photo-check-ms 410,380,..."
+    }
+  ]
+}

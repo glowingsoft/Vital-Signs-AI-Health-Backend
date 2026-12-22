@@ -1,0 +1,54 @@
+﻿case_id,vital_sign,reading,reference_label (NEWS2 / AHA),rule_risk_level,outcome
+VS-001,Heart rate,25,Urgent,Critical,Detected
+VS-002,Heart rate,30,Urgent,Critical,Detected
+VS-003,Heart rate,35,Urgent,Critical,Detected
+VS-004,Heart rate,38,Urgent,Critical,Detected
+VS-005,Heart rate,40,Urgent,High,Detected
+VS-006,Heart rate,131,Urgent,High,Detected
+VS-007,Heart rate,135,Urgent,High,Detected
+VS-008,Heart rate,140,Urgent,High,Detected
+VS-009,Heart rate,150,Urgent,High,Detected
+VS-010,Heart rate,160,Urgent,Critical,Detected
+VS-011,Heart rate,180,Urgent,Critical,Detected
+VS-012,Heart rate,200,Urgent,Critical,Detected
+VS-013,Heart rate,55,Normal,Low,Correct
+VS-014,Heart rate,60,Normal,Low,Correct
+VS-015,Heart rate,72,Normal,Low,Correct
+VS-016,Heart rate,83,Normal,Low,Correct
+VS-017,Heart rate,90,Normal,Low,Correct
+VS-018,Oxygen saturation (SpO2),70,Urgent,Critical,Detected
+VS-019,Oxygen saturation (SpO2),80,Urgent,Critical,Detected
+VS-020,Oxygen saturation (SpO2),85,Urgent,Critical,Detected
+VS-021,Oxygen saturation (SpO2),88,Urgent,High,Detected
+VS-022,Oxygen saturation (SpO2),90,Urgent,High,Detected
+VS-023,Oxygen saturation (SpO2),91,Urgent,High,Detected
+VS-024,Oxygen saturation (SpO2),96,Normal,Low,Correct
+VS-025,Oxygen saturation (SpO2),97,Normal,Low,Correct
+VS-026,Oxygen saturation (SpO2),98,Normal,Low,Correct
+VS-027,Oxygen saturation (SpO2),99,Normal,Low,Correct
+VS-028,Oxygen saturation (SpO2),100,Normal,Low,Correct
+VS-029,Respiratory rate,4,Urgent,Critical,Detected
+VS-030,Respiratory rate,6,Urgent,Critical,Detected
+VS-031,Respiratory rate,8,Urgent,Low,Missed
+VS-032,Respiratory rate,25,Urgent,High,Detected
+VS-033,Respiratory rate,28,Urgent,High,Detected
+VS-034,Respiratory rate,30,Urgent,High,Detected
+VS-035,Respiratory rate,35,Urgent,Critical,Detected
+VS-036,Respiratory rate,40,Urgent,Critical,Detected
+VS-037,Respiratory rate,12,Normal,Low,Correct
+VS-038,Respiratory rate,14,Normal,Low,Correct
+VS-039,Respiratory rate,16,Normal,Low,Correct
+VS-040,Respiratory rate,18,Normal,Low,Correct
+VS-041,Respiratory rate,20,Normal,Low,Correct
+VS-042,Blood pressure,70/40,Urgent,Low,Missed
+VS-043,Blood pressure,80/50,Urgent,Low,Missed
+VS-044,Blood pressure,85/55,Urgent,Low,Missed
+VS-045,Blood pressure,90/60,Urgent,Low,Missed
+VS-046,Blood pressure,180/100,Urgent,Critical,Detected
+VS-047,Blood pressure,185/110,Urgent,Critical,Detected
+VS-048,Blood pressure,200/115,Urgent,Critical,Detected
+VS-049,Blood pressure,220/130,Urgent,Critical,Detected
+VS-050,Blood pressure,160/120,Urgent,Critical,Detected
+VS-051,Blood pressure,112/72,Normal,Low,Correct
+VS-052,Blood pressure,118/76,Normal,Low,Correct
+VS-053,Blood pressure,119/79,Normal,Low,Correct

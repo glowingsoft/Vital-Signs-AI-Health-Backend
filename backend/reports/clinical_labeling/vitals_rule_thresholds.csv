@@ -1,0 +1,6 @@
+﻿vital,app_critical,app_high,app_medium,app_low,reference_urgent (NEWS2 score 3),reference_normal (NEWS2 score 0)
+Heart rate (bpm),> 150 or < 40,121-150 or 40-49,101-120,50-100,<= 40 or >= 131,51-90
+SpO2 (%),< 88,88-91,92-94,>= 95,<= 91 (scale 1),>= 96
+Respiratory rate (/min),> 30 or < 8,25-30,21-24,8-20,<= 8 or >= 25,12-20
+Blood pressure (mmHg),systolic >= 180 or diastolic >= 120,systolic 140-179 or diastolic 90-119,systolic 130-139 or diastolic 80-89,systolic < 130 and diastolic < 80 (no low-BP limit),systolic <= 90 (NEWS2) or >= 180/120 (AHA hypertensive crisis),AHA normal: < 120 and < 80
+Rule,a reading is flagged urgent when the app returns High or Critical,,,,Royal College of Physicians NEWS2 (2017); AHA/ACC 2017,
